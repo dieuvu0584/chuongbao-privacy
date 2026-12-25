@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách quyền riêng tư – Chuông Báo App Giả</title>
+<style>
+  body { font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #F6F7F9; color: #12202F; margin: 0; line-height: 1.65; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  h2 { font-size: 21px; margin: 32px 0 8px; color: #1F4FD8; }
+  p, li { color: #12202F; }
+  .muted { color: #44515F; font-size: 15px; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid #E1E6EC; border-radius: 12px; overflow: hidden; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E1E6EC; vertical-align: top; }
+  th { background: #EEF1F4; }
+  .box { background: #fff; border: 1px solid #D5DBE3; border-radius: 16px; padding: 14px 18px; margin: 16px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Chính sách quyền riêng tư</h1>
+<p class="muted"><strong>Chuông Báo App Giả</strong> (Chuông Báo Lừa Đảo) · Gói ứng dụng <code>vn.chuongbao</code> · Cập nhật lần cuối: 25/12/2026</p>
+
+<div class="box">
+<p><strong>Tóm tắt:</strong> Danh sách app trên máy bạn, tên app gây cảnh báo và số điện thoại người giám hộ <strong>chỉ nằm trên máy bạn</strong>. App không bán và không chia sẻ dữ liệu cho quảng cáo. Bạn có thể xóa toàn bộ dữ liệu của mình ngay trong app.</p>
+</div>
+
+<h2>1. App làm gì</h2>
+<p>Chuông Báo App Giả phát hiện app giả đang chiếm quyền điện thoại (thường là trojan ngân hàng cài từ đường link lừa đảo). Khi phát hiện, app hú còi cảnh báo ngay trên máy đó và giúp người dùng gọi hoặc nhắn cho người giám hộ trước khi bị mất tiền.</p>
+<ul>
+  <li><strong>Người dùng</strong> là người có máy được bảo vệ.</li>
+  <li><strong>Người giám hộ</strong> là người được người dùng chủ động ghép cặp để biết máy còn được bảo vệ hay không. Mỗi người dùng ghép tối đa 1 người giám hộ.</li>
+</ul>
+
+<h2>2. Dữ liệu chỉ lưu trên máy của bạn</h2>
+<ul>
+  <li>Danh sách app đã cài, kết quả chấm điểm rủi ro và lịch sử sự cố. App dùng quyền xem danh sách app (<code>QUERY_ALL_PACKAGES</code>) <strong>chỉ</strong> để phát hiện app nguy hiểm, theo đúng mục đích của app bảo mật. Danh sách này <strong>không rời khỏi máy</strong>.</li>
+  <li>Số điện thoại người giám hộ, cách bạn xưng hô với họ và các app bạn tự đánh dấu "Tin cậy".</li>
+  <li>Tin nhắn SOS soạn sẵn chỉ được gửi khi <strong>chính bạn bấm</strong> nút nhắn và bấm Gửi trong app tin nhắn của máy. App không có quyền tự gửi SMS và không có quyền tự gọi điện.</li>
+</ul>
+
+<h2>3. Dữ liệu gửi lên dịch vụ đám mây (Google Firebase)</h2>
+<p>App không có máy chủ riêng. Hai máy liên lạc gián tiếp qua Cloud Firestore của Google. Dữ liệu gồm:</p>
+<table>
+  <tr><th>Dữ liệu</th><th>Mục đích</th></tr>
+  <tr><td>Mã định danh ẩn danh (Firebase Anonymous Auth), mã máy</td><td>Phân biệt các máy khi ghép cặp, không gắn với tên hay số điện thoại.</td></tr>
+  <tr><td>Thời điểm báo gần nhất, trạng thái bảo vệ (bật/tắt), mức pin, lý do tắt máy (ví dụ hết pin), chu kỳ báo, phiên bản app và bộ luật</td><td>Để người giám hộ biết máy còn được bảo vệ. Các dữ liệu này tự hết hạn sau 30 ngày.</td></tr>
+  <tr><td>Mã định danh người giám hộ đã ghép cặp, hạn dùng gói</td><td>Cho phép đúng người giám hộ xem trạng thái máy, và áp dụng gói Giám hộ.</td></tr>
+  <tr><td>Mã băm một chiều (SHA-256) của mã Android</td><td>Chống đăng ký dùng thử 7 ngày nhiều lần. App không gửi mã gốc.</td></tr>
+</table>
+<p><strong>Không bao gồm:</strong> mức cảnh báo, tên app, danh sách app, số điện thoại, vị trí, danh bạ, tin nhắn hay nhật ký cuộc gọi.</p>
+
+<h2>4. Số liệu ẩn danh và báo lỗi (tùy chọn)</h2>
+<p>Firebase Analytics và Crashlytics chỉ được bật khi bạn đồng ý lúc cài đặt hoặc trong Cài đặt → Gửi thống kê ẩn danh. Chỉ gửi sự kiện ẩn danh và báo cáo lỗi, không gửi tên app hay danh sách app. Bạn có thể tắt bất cứ lúc nào.</p>
+
+<h2>5. Quyền của app trên Android</h2>
+<ul>
+  <li><strong>Xem danh sách app đã cài:</strong> phát hiện app giả (xem mục 2).</li>
+  <li><strong>Thông báo, dịch vụ chạy nền, khởi động cùng máy, bỏ tối ưu pin:</strong> để chuông cảnh báo luôn hoạt động.</li>
+  <li><strong>Máy ảnh:</strong> chỉ để quét mã QR ghép cặp, không lưu ảnh.</li>
+  <li><strong>Internet:</strong> để báo trạng thái cho người giám hộ, tải bộ luật cập nhật và xác minh gói.</li>
+</ul>
+<p>App <strong>không</strong> xin quyền SMS, gọi điện, trợ năng (Accessibility), vẽ đè lên app khác hay vị trí.</p>
+
+<h2>6. Thanh toán</h2>
+<p>Thanh toán gói do Google Play xử lý. App không nhận và không lưu số thẻ hay thông tin thanh toán của bạn.</p>
+
+<h2>7. Chia sẻ dữ liệu</h2>
+<p>Chúng tôi không bán và không chia sẻ dữ liệu của bạn cho quảng cáo hay bên thứ ba vì mục đích thương mại. Dữ liệu chỉ nằm trên thiết bị của bạn và trong dịch vụ Google Firebase như mô tả ở trên.</p>
+
+<h2>8. Quyền của bạn và xóa dữ liệu</h2>
+<ul>
+  <li>Vào <strong>Cài đặt → Xóa dữ liệu của tôi</strong> để xóa dữ liệu trên Firestore, xóa dữ liệu trên máy và hủy mọi ghép cặp.</li>
+  <li>Gỡ cài đặt app cũng xóa dữ liệu trên máy; dữ liệu trên đám mây tự hết hạn sau 30 ngày.</li>
+  <li>Bạn có thể rút lại sự đồng ý gửi số liệu ẩn danh, hủy ghép cặp hoặc đổi người giám hộ bất cứ lúc nào.</li>
+</ul>
+
+<h2>9. Trẻ em</h2>
+<p>App không nhắm đến trẻ em dưới 13 tuổi và không chủ ý thu thập dữ liệu của trẻ em.</p>
+
+<h2>10. Thay đổi chính sách</h2>
+<p>Khi chính sách thay đổi, chúng tôi cập nhật trang này và ngày "Cập nhật lần cuối" ở đầu trang.</p>
+
+<h2>11. Liên hệ</h2>
+<p>Mọi thắc mắc hoặc yêu cầu về dữ liệu: <strong>support@chuongbao.example</strong> <span class="muted">(TODO(owner): thay bằng email hỗ trợ thật)</span>.</p>
+</main>
+</body>
+</html>
