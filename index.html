@@ -22,10 +22,10 @@
 <body>
 <main>
 <h1>Chính sách quyền riêng tư</h1>
-<p class="muted"><strong>Chuông Báo App Giả</strong> (Chuông Báo Lừa Đảo) · Gói ứng dụng <code>vn.chuongbao</code> · Cập nhật lần cuối: 25/12/2026</p>
+<p class="muted"><strong>Chuông Báo App Giả</strong> · Gói ứng dụng <code>vn.chuongbao</code> · Cập nhật lần cuối: 01/01/2027</p>
 
 <div class="box">
-<p><strong>Tóm tắt:</strong> Danh sách app trên máy bạn, tên app gây cảnh báo và số điện thoại người giám hộ <strong>chỉ nằm trên máy bạn</strong>. App không bán và không chia sẻ dữ liệu cho quảng cáo. Bạn có thể xóa toàn bộ dữ liệu của mình ngay trong app.</p>
+<p><strong>Tóm tắt:</strong> Danh sách app trên máy bạn, tên app gây cảnh báo và số điện thoại người giám hộ <strong>chỉ nằm trên máy bạn</strong>. App không bán và không chia sẻ dữ liệu cho quảng cáo. Bạn có thể xóa dữ liệu của mình ngay trong app, chỉ trừ một mã băm chống dùng thử nhiều lần (xem mục 8).</p>
 </div>
 
 <h2>1. App làm gì</h2>
@@ -47,9 +47,9 @@
 <table>
   <tr><th>Dữ liệu</th><th>Mục đích</th></tr>
   <tr><td>Mã định danh ẩn danh (Firebase Anonymous Auth), mã máy</td><td>Phân biệt các máy khi ghép cặp, không gắn với tên hay số điện thoại.</td></tr>
-  <tr><td>Thời điểm báo gần nhất, trạng thái bảo vệ (bật/tắt), mức pin, lý do tắt máy (ví dụ hết pin), chu kỳ báo, phiên bản app và bộ luật</td><td>Để người giám hộ biết máy còn được bảo vệ. Các dữ liệu này tự hết hạn sau 30 ngày.</td></tr>
+  <tr><td>Thời điểm báo gần nhất, trạng thái bảo vệ (bật/tắt), mức pin, lý do tắt máy (ví dụ hết pin), chu kỳ báo, phiên bản app và bộ luật</td><td>Để người giám hộ biết máy còn được bảo vệ. Mỗi máy chỉ có một bản ghi, lần báo sau ghi đè lần trước.</td></tr>
   <tr><td>Mã định danh người giám hộ đã ghép cặp, hạn dùng gói</td><td>Cho phép đúng người giám hộ xem trạng thái máy, và áp dụng gói Giám hộ.</td></tr>
-  <tr><td>Mã băm một chiều (SHA-256) của mã Android</td><td>Chống đăng ký dùng thử 7 ngày nhiều lần. App không gửi mã gốc.</td></tr>
+  <tr><td>Mã băm một chiều (SHA-256) của mã Android</td><td>Lưu cùng ngày bắt đầu dùng thử, để chống dùng thử 7 ngày nhiều lần. App không gửi mã gốc.</td></tr>
 </table>
 <p><strong>Không bao gồm:</strong> mức cảnh báo, tên app, danh sách app, số điện thoại, vị trí, danh bạ, tin nhắn hay nhật ký cuộc gọi.</p>
 
@@ -73,8 +73,9 @@
 
 <h2>8. Quyền của bạn và xóa dữ liệu</h2>
 <ul>
-  <li>Vào <strong>Cài đặt → Xóa dữ liệu của tôi</strong> để xóa dữ liệu trên Firestore, xóa dữ liệu trên máy và hủy mọi ghép cặp.</li>
-  <li>Gỡ cài đặt app cũng xóa dữ liệu trên máy; dữ liệu trên đám mây tự hết hạn sau 30 ngày.</li>
+  <li>Vào <strong>Cài đặt → Xóa dữ liệu của tôi</strong> để xóa trạng thái máy và hạn dùng gói trên Firestore, xóa dữ liệu trên máy và hủy mọi ghép cặp. Hãy bật mạng khi xóa, vì không có mạng thì dữ liệu trên Firestore có thể chưa được xóa.</li>
+  <li><strong>Dữ liệu được giữ lại:</strong> mã băm chống dùng thử nhiều lần cùng ngày bắt đầu dùng thử, và mã tài khoản ẩn danh của Firebase. Nút trên không xóa hai loại này và chúng không tự hết hạn. Chúng không kèm tên, số điện thoại hay danh sách app.</li>
+  <li>Gỡ cài đặt app chỉ xóa dữ liệu trên máy. Dữ liệu trên Firestore <strong>không tự xóa</strong> khi gỡ app, nên hãy bấm "Xóa dữ liệu của tôi" trước khi gỡ.</li>
   <li>Bạn có thể rút lại sự đồng ý gửi số liệu ẩn danh, hủy ghép cặp hoặc đổi người giám hộ bất cứ lúc nào.</li>
 </ul>
 
@@ -85,7 +86,8 @@
 <p>Khi chính sách thay đổi, chúng tôi cập nhật trang này và ngày "Cập nhật lần cuối" ở đầu trang.</p>
 
 <h2>11. Liên hệ</h2>
-<p>Mọi thắc mắc hoặc yêu cầu về dữ liệu: <strong>support@chuongbao.example</strong> <span class="muted">(TODO(owner): thay bằng email hỗ trợ thật)</span>.</p>
+<!-- TODO(owner): thêm email hỗ trợ thật trước khi nộp Google Play -->
+<p>Email hỗ trợ đang được cập nhật và sẽ có tại đây trước khi app phát hành trên Google Play.</p>
 </main>
 </body>
 </html>
